@@ -1,0 +1,64 @@
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.title {
+  color: var(--brand-blue);
+  margin: 8px 0 24px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--blue-200);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 46, 110, 0.06);
+  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 46, 110, 0.12);
+  border-color: var(--brand-blue);
+}
+
+.card-icon {
+  font-size: 32px;
+}
+
+.card-title {
+  color: var(--brand-blue);
+  margin: 12px 0 6px;
+  font-size: 20px;
+}
+
+.card-desc {
+  color: var(--blue-700);
+  margin: 0 0 16px;
+}
+
+.btn {
+  background: var(--brand-blue);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: var(--brand-blue-dark);
+}
+
+

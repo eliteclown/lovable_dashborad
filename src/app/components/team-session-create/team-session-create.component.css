@@ -1,0 +1,33 @@
+.team-session-create { max-width: 1100px; margin: 0 auto; padding: 24px; overflow-x: hidden; }
+.header { display: flex; align-items: center; gap: 12px; justify-content: flex-start; margin-bottom: 8px; }
+.header .back { padding-left: 0; }
+.header-main { display: flex; align-items: center; gap: 10px; }
+.title { color: var(--brand-blue); margin: 8px 0; font-size: 26px; font-weight: 800; }
+.badge { background: rgba(13,110,253,0.12); color: var(--brand-blue); border: 1px solid var(--blue-200); padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+
+.grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; margin-top: 12px; }
+.section { background: #fff; border: 1px solid var(--blue-200); border-radius: 12px; padding: 16px; min-width: 0; overflow: hidden; }
+.section-title { color: var(--brand-blue); margin: 0 0 12px; font-size: 18px; }
+
+.field { margin: 10px 0; }
+.field label { display: block; color: var(--blue-700); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.input, .textarea { width: 100%; max-width: 100%; box-sizing: border-box; background: #f7faff; border: 1px solid var(--blue-200); padding: 10px 12px; border-radius: 8px; outline: none; color: #0b2240; }
+.input:focus, .textarea:focus { border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(13,110,253,0.12); }
+.two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.two-col > .field { min-width: 0; }
+
+.hint { color: var(--blue-700); font-size: 12px; margin-top: 4px; }
+.error { color: #e03131; font-size: 12px; margin-top: 6px; }
+
+.form-actions { display: flex; gap: 10px; justify-content: space-between; margin-top: 12px; align-items: center; }
+.form-actions.sticky { position: sticky; bottom: 0; background: #ffffffcc; backdrop-filter: blur(4px); padding: 12px 16px; border: 1px solid var(--blue-200); border-radius: 12px; }
+.form-actions .muted { color: var(--blue-700); font-size: 12px; }
+.btn { border: none; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+.btn-primary { background: var(--brand-blue); color: #fff; }
+.btn-primary:hover { background: var(--brand-blue-dark); }
+.btn-ghost { background: transparent; color: var(--brand-blue); }
+.btn-ghost:hover { background: rgba(13,110,253,0.08); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}

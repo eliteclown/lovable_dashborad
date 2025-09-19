@@ -1,0 +1,71 @@
+<div class="team-session-create">
+  <div class="header">
+    <button class="btn btn-ghost back" type="button" (click)="onCancel()">← Back</button>
+    <div class="header-main">
+      <h1 class="title">Create Team Session</h1>
+      <span class="badge">New Session</span>
+    </div>
+  </div>
+
+  <form [formGroup]="form" class="grid" (ngSubmit)="onSave()">
+    <div class="section">
+      <h2 class="section-title">Session Details</h2>
+      <div class="field">
+        <label for="courseId">Course ID</label>
+        <input id="courseId" class="input" type="number" formControlName="courseId" />
+        <div class="error" *ngIf="hasError('courseId','required')">Course ID is required.</div>
+      </div>
+      <div class="field">
+        <label for="title">Session Title</label>
+        <input id="title" class="input" type="text" formControlName="title" />
+        <div class="error" *ngIf="hasError('title','required')">Title is required.</div>
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" class="textarea" rows="4" formControlName="description"></textarea>
+        <div class="error" *ngIf="hasError('description','required')">Description is required.</div>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label for="startDate">Start Date</label>
+          <input id="startDate" class="input" type="datetime-local" formControlName="startDate" />
+          <div class="error" *ngIf="hasError('startDate','required')">Start date is required.</div>
+        </div>
+        <div class="field">
+          <label for="duration">Duration (minutes)</label>
+          <input id="duration" class="input" type="number" formControlName="duration" />
+          <div class="error" *ngIf="hasError('duration','required')">Duration is required.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Teams Integration</h2>
+      <div class="field">
+        <label for="teamsId">Teams Meeting ID</label>
+        <input id="teamsId" class="input" type="text" formControlName="teamsId" />
+        <div class="hint">Optional: Microsoft Teams meeting identifier</div>
+      </div>
+      <div class="field">
+        <label for="joinUrl">Join URL</label>
+        <input id="joinUrl" class="input" type="url" formControlName="joinUrl" />
+        <div class="hint">Optional: Direct link to join the session</div>
+      </div>
+      <div class="field">
+        <label for="recordingUrl">Recording URL</label>
+        <input id="recordingUrl" class="input" type="url" formControlName="recordingUrl" />
+        <div class="hint">Optional: Link to session recording</div>
+      </div>
+    </div>
+
+    <div class="form-actions sticky">
+      <div class="left">
+        <span class="muted">Fill all required fields to create session</span>
+      </div>
+      <div class="right">
+        <button class="btn btn-ghost" type="button" (click)="onCancel()">Cancel</button>
+        <button class="btn btn-primary" type="submit" [disabled]="form.invalid || isSubmitting">Create Session</button>
+      </div>
+    </div>
+  </form>
+</div>

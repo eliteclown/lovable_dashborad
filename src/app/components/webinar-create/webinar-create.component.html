@@ -1,0 +1,64 @@
+<div class="webinar-create">
+  <div class="header">
+    <button class="btn btn-ghost back" type="button" (click)="onCancel()">← Back</button>
+    <div class="header-main">
+      <h1 class="title">Create Webinar</h1>
+      <span class="badge">New Webinar</span>
+    </div>
+  </div>
+
+  <form [formGroup]="form" class="grid" (ngSubmit)="onSave()">
+    <div class="section">
+      <h2 class="section-title">Webinar Details</h2>
+      <div class="field">
+        <label for="title">Webinar Title</label>
+        <input id="title" class="input" type="text" formControlName="title" />
+        <div class="error" *ngIf="hasError('title','required')">Title is required.</div>
+      </div>
+      <div class="field">
+        <label for="speaker">Speaker</label>
+        <input id="speaker" class="input" type="text" formControlName="speaker" />
+        <div class="error" *ngIf="hasError('speaker','required')">Speaker is required.</div>
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" class="textarea" rows="4" formControlName="description"></textarea>
+        <div class="error" *ngIf="hasError('description','required')">Description is required.</div>
+      </div>
+      <div class="field">
+        <label for="webinarDate">Webinar Date & Time</label>
+        <input id="webinarDate" class="input" type="datetime-local" formControlName="webinarDate" />
+        <div class="error" *ngIf="hasError('webinarDate','required')">Webinar date is required.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Media & Links</h2>
+      <div class="field">
+        <label for="image">Image URL</label>
+        <input id="image" class="input" type="url" formControlName="image" />
+        <div class="hint">Optional: Webinar cover image</div>
+      </div>
+      <div class="field">
+        <label for="teamChatLink">Team Chat Link</label>
+        <input id="teamChatLink" class="input" type="url" formControlName="teamChatLink" />
+        <div class="hint">Optional: Microsoft Teams chat link</div>
+      </div>
+      
+      <div class="image-preview" *ngIf="imagePreview">
+        <h3 class="preview-title">Image Preview</h3>
+        <img [src]="imagePreview" alt="Webinar preview" />
+      </div>
+    </div>
+
+    <div class="form-actions sticky">
+      <div class="left">
+        <span class="muted">Fill all required fields to create webinar</span>
+      </div>
+      <div class="right">
+        <button class="btn btn-ghost" type="button" (click)="onCancel()">Cancel</button>
+        <button class="btn btn-primary" type="submit" [disabled]="form.invalid || isSubmitting">Create Webinar</button>
+      </div>
+    </div>
+  </form>
+</div>

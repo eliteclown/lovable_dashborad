@@ -1,0 +1,77 @@
+<div class="course-create">
+  <div class="header">
+    <button class="btn btn-ghost back" type="button" (click)="onCancel()">← Back</button>
+    <div class="header-main">
+      <h1 class="title">Add New Course</h1>
+      <span class="badge">Create</span>
+    </div>
+  </div>
+
+  <form [formGroup]="form" class="grid" (ngSubmit)="onSave()">
+    <div class="section">
+      <h2 class="section-title">Overview</h2>
+      <div class="field">
+        <label for="instructorName">Instructor</label>
+        <input id="instructorName" class="input" type="text" formControlName="instructorName" />
+      </div>
+      <div class="field">
+        <label for="courseName">Course Name</label>
+        <input id="courseName" class="input" type="text" formControlName="courseName" />
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" class="textarea" rows="4" formControlName="description"></textarea>
+      </div>
+      <div class="field">
+        <label for="trainingDetails">Training Details</label>
+        <textarea id="trainingDetails" class="textarea" rows="3" formControlName="trainingDetails"></textarea>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label for="price">Price</label>
+          <input id="price" class="input" type="text" formControlName="price" />
+        </div>
+        <div class="field">
+          <label for="startDate">Start Date</label>
+          <input id="startDate" class="input" type="date" formControlName="startDate" />
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label for="createdAt">Created At</label>
+          <input id="createdAt" class="input" type="text" formControlName="createdAt" />
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <input id="category" class="input" type="text" formControlName="category" />
+        </div>
+      </div>
+    </div>
+
+    
+
+    <div class="section">
+      <h2 class="section-title">Photos</h2>
+      <div class="field">
+        <label for="photos">Photos</label>
+        <textarea id="photos" class="textarea" rows="4" formControlName="photos"></textarea>
+        <div class="hint">Comma separated URLs</div>
+      </div>
+      <div class="photos-preview">
+        <img *ngFor="let p of photosPreview" [src]="p" alt="Course photo" />
+      </div>
+    </div>
+
+    <div class="form-actions sticky">
+      <div class="left">
+        <span class="muted">Fill all required fields</span>
+      </div>
+      <div class="right">
+        <button class="btn btn-ghost" type="button" (click)="onCancel()">Cancel</button>
+        <button class="btn btn-primary" type="submit" [disabled]="form.invalid || isSubmitting">Create</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+

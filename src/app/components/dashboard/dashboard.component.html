@@ -1,0 +1,28 @@
+<div class="dashboard">
+  <h1 class="title">Admin Dashboard</h1>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">📚</div>
+      <h2 class="card-title">View Courses</h2>
+      <p class="card-desc">Browse and manage all available courses.</p>
+      <button class="btn" (click)="onViewCourses()">Open</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">👥</div>
+      <h2 class="card-title">Create Team Session</h2>
+      <p class="card-desc">Schedule a collaborative learning session.</p>
+      <button class="btn" (click)="onCreateTeamSession()">Create</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">🎥</div>
+      <h2 class="card-title">Create Webinar</h2>
+      <p class="card-desc">Set up a live webinar for learners.</p>
+      <button class="btn" (click)="onCreateWebinar()">Create</button>
+    </div>
+  </div>
+</div>
+
+
